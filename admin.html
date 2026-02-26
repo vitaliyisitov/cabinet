@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Личный кабинет</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="admin-app">
+    <!-- Экран входа -->
+    <div id="admin-login" class="admin-screen">
+      <div class="card card--centered card--narrow">
+        <h1>Вход в админку</h1>
+        <form id="login-form" class="form">
+          <label class="form__label">Пароль</label>
+          <input type="password" id="admin-password" class="form__input" placeholder="Введите пароль" autocomplete="off">
+          <button type="submit" class="btn btn--primary">Войти</button>
+        </form>
+        <p id="login-error" class="form__error hidden">Неверный пароль</p>
+      </div>
+    </div>
+
+    <!-- Админ-панель -->
+    <div id="admin-panel" class="admin-screen hidden">
+      <header class="header">
+        <h1 class="header__title">Админ-панель</h1>
+        <div class="header__actions">
+          <button type="button" class="btn btn--ghost" id="btn-change-password">Сменить пароль</button>
+          <a href="index.html" class="btn btn--ghost">← На сайт</a>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <nav class="admin-nav">
+          <button type="button" class="admin-nav__btn active" data-tab="students">Ученики</button>
+          <button type="button" class="admin-nav__btn" data-tab="subjects">Предметы</button>
+          <button type="button" class="admin-nav__btn" data-tab="tasks">Задания</button>
+          <button type="button" class="admin-nav__btn" data-tab="statuses">Статусы</button>
+          <button type="button" class="admin-nav__btn" data-tab="announcements">Объявления</button>
+        </nav>
+
+        <div class="admin-content">
+          <!-- Ученики -->
+          <div id="tab-students" class="admin-tab">
+            <div class="admin-tab__header">
+              <h2>Управление учениками</h2>
+              <button type="button" class="btn btn--primary" id="btn-add-student">Добавить ученика</button>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" id="students-filter" class="admin-toolbar__filter form__input" placeholder="Поиск по имени или предмету...">
+              <select id="students-sort" class="admin-toolbar__sort form__input">
+                <option value="username_asc">По имени А–Я</option>
+                <option value="username_desc">По имени Я–А</option>
+              </select>
+            </div>
+            <div id="students-list" class="admin-list"></div>
+          </div>
+
+          <!-- Предметы -->
+          <div id="tab-subjects" class="admin-tab hidden">
+            <div class="admin-tab__header">
+              <h2>Управление предметами</h2>
+              <button type="button" class="btn btn--primary" id="btn-add-subject">Добавить предмет</button>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" id="subjects-filter" class="admin-toolbar__filter form__input" placeholder="Поиск по названию или дате...">
+              <select id="subjects-sort" class="admin-toolbar__sort form__input">
+                <option value="name_asc">По названию А–Я</option>
+                <option value="name_desc">По названию Я–А</option>
+                <option value="date_asc">По дате экзамена (сначала раньше)</option>
+                <option value="date_desc">По дате экзамена (сначала позже)</option>
+              </select>
+            </div>
+            <div id="subjects-list" class="admin-list"></div>
+          </div>
+
+          <!-- Задания -->
+          <div id="tab-tasks" class="admin-tab hidden">
+            <div class="admin-tab__header">
+              <h2>Управление заданиями</h2>
+              <button type="button" class="btn btn--primary" id="btn-add-task">Добавить задание</button>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" id="tasks-filter" class="admin-toolbar__filter form__input" placeholder="Поиск по номеру или предмету...">
+              <select id="tasks-sort" class="admin-toolbar__sort form__input">
+                <option value="number_asc">По номеру (1, 2, 3…)</option>
+                <option value="number_desc">По номеру (…3, 2, 1)</option>
+                <option value="subject_asc">По предмету А–Я</option>
+                <option value="subject_desc">По предмету Я–А</option>
+              </select>
+            </div>
+            <div id="tasks-list" class="admin-list"></div>
+          </div>
+
+          <!-- Статусы -->
+          <div id="tab-statuses" class="admin-tab hidden">
+            <div class="admin-tab__header">
+              <h2>Статусы заданий учеников</h2>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" id="statuses-filter" class="admin-toolbar__filter form__input" placeholder="Поиск по имени ученика...">
+              <select id="statuses-sort" class="admin-toolbar__sort form__input">
+                <option value="username_asc">По имени А–Я</option>
+                <option value="username_desc">По имени Я–А</option>
+              </select>
+            </div>
+            <div id="statuses-content"></div>
+          </div>
+
+          <!-- Объявления -->
+          <div id="tab-announcements" class="admin-tab hidden">
+            <div class="admin-tab__header">
+              <h2>Управление объявлениями</h2>
+              <button type="button" class="btn btn--primary" id="btn-add-announcement">Добавить объявление</button>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" id="announcements-filter" class="admin-toolbar__filter form__input" placeholder="Поиск по заголовку или тексту...">
+              <select id="announcements-sort" class="admin-toolbar__sort form__input">
+                <option value="date_desc">Сначала новые</option>
+                <option value="date_asc">Сначала старые</option>
+                <option value="title_asc">По заголовку А–Я</option>
+                <option value="title_desc">По заголовку Я–А</option>
+              </select>
+            </div>
+            <div id="announcements-admin-list" class="admin-list"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Модальные окна (общие) -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-content" class="modal"></div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет ученика</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Сообщение "Ученик не найден" -->
+    <div id="student-not-found" class="screen hidden">
+      <div class="card card--centered">
+        <h1>Ученик не найден</h1>
+        <p>Проверьте ссылку или обратитесь к преподавателю.</p>
+      </div>
+    </div>
+
+    <!-- Основной кабинет ученика -->
+    <div id="student-cabinet" class="screen hidden">
+      <header class="header">
+        <h1 class="header__title">Личный кабинет</h1>
+        <nav class="nav">
+          <a href="#" class="nav__link nav__link--active" data-page="main">Главная</a>
+          <a href="#" class="nav__link" data-page="progress">Прогресс</a>
+        </nav>
+      </header>
+
+      <main class="main">
+        <!-- Главная: экзамены + объявления -->
+        <div id="page-main" class="page">
+          <section id="exam-info" class="section">
+            <h2 class="section__title">Информация по экзамену</h2>
+            <div id="exam-cards"></div>
+          </section>
+          <section id="announcements" class="section">
+            <h2 class="section__title">Общие объявления</h2>
+            <div id="announcements-list"></div>
+          </section>
+        </div>
+
+        <!-- Прогресс: карточки заданий -->
+        <div id="page-progress" class="page hidden">
+          <section class="section">
+            <h2 class="section__title">Прогресс по заданиям</h2>
+            <div id="progress-subject-tabs"></div>
+            <div id="task-cards"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

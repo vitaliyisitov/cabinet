@@ -1,0 +1,342 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== Utility ===== */
+.hidden { display: none !important; }
+
+/* ===== Layout ===== */
+#app, #admin-app { min-height: 100vh; }
+
+/* ===== Header ===== */
+.header {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.header__title { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.header__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* ===== Navigation ===== */
+.nav { display: flex; gap: 0.5rem; }
+.nav__link {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #1d1d1f;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav__link:hover { background: #f0f0f0; }
+.nav__link--active { background: #e8e8ed; color: #0066cc; }
+
+/* ===== Main ===== */
+.main { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+
+/* ===== Sections ===== */
+.section { margin-bottom: 2rem; }
+.section__title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.card--centered { text-align: center; padding: 2rem; }
+.card--narrow { max-width: 320px; margin-left: auto; margin-right: auto; }
+.card__title { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
+.card__meta { color: #6e6e73; font-size: 0.875rem; margin-bottom: 0.5rem; }
+.card__text { margin: 0; font-size: 0.9375rem; color: #424245; }
+
+/* ===== Exam cards ===== */
+.exam-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #0066cc;
+}
+.exam-card__title { margin: 0 0 0.75rem; font-size: 1.125rem; font-weight: 600; }
+.exam-card__row { margin-bottom: 0.5rem; font-size: 0.9375rem; }
+.exam-card__label { font-weight: 500; color: #424245; }
+.exam-card__value { color: #1d1d1f; }
+
+/* ===== Announcements ===== */
+.announcement {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.announcement__title { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 600; }
+.announcement__date { font-size: 0.75rem; color: #6e6e73; margin-bottom: 0.5rem; }
+.announcement__body { margin: 0; font-size: 0.9375rem; color: #424245; }
+.announcements-empty { color: #6e6e73; font-size: 0.9375rem; }
+
+/* ===== Progress: subject tabs ===== */
+.progress-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.progress-tabs__btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+.progress-tabs__btn:hover { background: #f5f5f7; border-color: #0066cc; }
+.progress-tabs__btn--active { background: #0066cc; color: #fff; border-color: #0066cc; }
+
+/* ===== Task cards ===== */
+.task-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-left: 4px solid #d2d2d7;
+}
+.task-card--passed { border-left-color: #34c759; }
+.task-card--in_progress { border-left-color: #007aff; }
+.task-card--do_hw { border-left-color: #ff9500; }
+.task-card--not_passed { border-left-color: #ff3b30; }
+
+.task-card__header { flex: 1 1 200px; }
+.task-card__title { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
+.task-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.task-card__link {
+  color: #0066cc;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #f0f0f5;
+  transition: background 0.2s;
+}
+.task-card__link:hover { background: #e8e8ed; }
+.task-card__link[href=""], .task-card__link.no-link { color: #8e8e93; pointer-events: none; }
+
+.task-card__status {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.task-card__status-btn {
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.task-card__status-btn:hover { transform: scale(1.02); box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.task-card__status-btn--passed { background: #e8f5e9; border-color: #34c759; color: #1d1d1f; }
+.task-card__status-btn--in_progress { background: #e3f2fd; border-color: #007aff; color: #1d1d1f; }
+.task-card__status-btn--do_hw { background: #fff3e0; border-color: #ff9500; color: #1d1d1f; }
+.task-card__status-btn--not_passed { background: #ffebee; border-color: #ff3b30; color: #1d1d1f; }
+
+.task-card__status-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #f0f0f5;
+  color: #424245;
+}
+.task-card--passed .task-card__status-label { background: #e8f5e9; color: #2e7d32; }
+.task-card--in_progress .task-card__status-label { background: #e3f2fd; color: #1565c0; }
+.task-card--do_hw .task-card__status-label { background: #fff3e0; color: #e65100; }
+.task-card--not_passed .task-card__status-label { background: #ffebee; color: #c62828; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  font-family: inherit;
+}
+.btn--primary { background: #0066cc; color: #fff; }
+.btn--primary:hover { background: #0052a3; }
+.btn--ghost { background: transparent; color: #0066cc; }
+.btn--ghost:hover { background: #f0f0f5; }
+.btn--danger { background: #ff3b30; color: #fff; }
+.btn--danger:hover { background: #e6352b; }
+.btn--small { padding: 0.25rem 0.5rem; font-size: 0.8125rem; }
+
+/* ===== Forms ===== */
+.form { display: flex; flex-direction: column; gap: 0.75rem; text-align: left; }
+.form__label { font-weight: 500; font-size: 0.9375rem; }
+.form__input, .form__textarea {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #d2d2d7;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form__input:focus, .form__textarea:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0,102,204,0.2);
+}
+.form__textarea { min-height: 80px; resize: vertical; }
+.form__error { color: #ff3b30; font-size: 0.875rem; margin-top: 0.25rem; }
+.form__row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+
+/* ===== Admin ===== */
+.admin-main { padding: 1.5rem; max-width: 1000px; margin: 0 auto; }
+.admin-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.admin-nav__btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.admin-nav__btn:hover { background: #f5f5f7; }
+.admin-nav__btn.active { background: #0066cc; color: #fff; border-color: #0066cc; }
+
+.admin-tab__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.admin-tab__header h2 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.admin-toolbar__filter { flex: 1; min-width: 180px; }
+.admin-toolbar__sort { min-width: 200px; }
+
+.admin-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.admin-list-empty { color: #6e6e73; margin: 0.5rem 0; }
+.admin-item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.admin-item__title { margin: 0; font-size: 1rem; font-weight: 600; }
+.admin-item__meta { font-size: 0.875rem; color: #6e6e73; margin-top: 0.25rem; }
+.admin-item__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Status grid in admin */
+.status-grid { display: flex; flex-direction: column; gap: 1rem; }
+.status-student {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 1rem;
+}
+.status-student__name { font-weight: 600; margin-bottom: 0.75rem; }
+.status-student__tasks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.status-student__task-btn {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d2d2d7;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  transition: background 0.2s;
+}
+.status-student__task-btn--passed { background: #e8f5e9; border-color: #34c759; }
+.status-student__task-btn--in_progress { background: #e3f2fd; border-color: #007aff; }
+.status-student__task-btn--do_hw { background: #fff3e0; border-color: #ff9500; }
+.status-student__task-btn--not_passed { background: #ffebee; border-color: #ff3b30; }
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  padding: 1.5rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3 { margin: 0 0 1rem; font-size: 1.125rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .header { padding: 0.75rem 1rem; }
+  .main { padding: 1rem; }
+  .nav__link { padding: 0.4rem 0.75rem; font-size: 0.875rem; }
+  .task-card { flex-direction: column; align-items: stretch; }
+  .task-card__status { justify-content: flex-start; }
+  .admin-main { padding: 1rem; }
+  .admin-item { flex-direction: column; align-items: flex-start; }
+}
